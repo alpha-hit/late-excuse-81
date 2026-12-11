@@ -48,6 +48,8 @@ def tell_excuse():
 def check_excuse(excuse):
     """Check the finished line against the competition's rules."""
     faults = []
+    if [label for label, _text in LIFT_LOG] != ["opening", "stall", "twist"]:
+        faults.append("lift log lost its three beats (opening, stall, twist)")
     if "\n" in excuse:
         faults.append("excuse spans more than one line")
     if not excuse.startswith("I'm late because"):
